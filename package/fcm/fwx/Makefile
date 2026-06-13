@@ -12,7 +12,7 @@ define KernelPackage/fwx
   SUBMENU:=Netfilter Extensions
   TITLE:=fwx netfilter module
   FILES:=$(PKG_BUILD_DIR)/fwx.ko 
-  DEPENDS:=+kmod-ipt-conntrack
+  DEPENDS:=+kmod-ipt-conntrack +kmod-br-netfilter
   KCONFIG:=
 endef
 

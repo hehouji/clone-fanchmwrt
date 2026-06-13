@@ -1,0 +1,62 @@
+[
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/build_dir/target-i386_pentium4_musl/linux-x86_generic/linux-6.6.93/include -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/build_dir/target-i386_pentium4_musl/linux-x86_generic/linux-6.6.93/arch/x86/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_main.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_main.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_client.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_client.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_client_fs.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_client_fs.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_app_filter.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_app_filter.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_config.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_config.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_conntrack.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_conntrack.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_log.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_log.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_mac_filter.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_mac_filter.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_mac.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_mac.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_utils.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_utils.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/k_json.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/k_json.c"
+  },
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/regexp.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/regexp.c"
+  }
+]

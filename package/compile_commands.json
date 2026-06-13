@@ -1,0 +1,7 @@
+[
+  {
+    "directory": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src",
+    "command": "/usr/bin/gcc -std=gnu11 -D__KERNEL__ -DMODULE -DKBUILD_MODNAME=\\\"fwx\\\" -DLINUX_VERSION_CODE=395776 -DKERNEL_VERSION(a,b,c)=(((a) << 16) + ((b) << 8) + (c)) -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src -I/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/include -c /home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_main.c",
+    "file": "/home/hehouji/fanchmwrt-24.10.4/fanchmwrt/package/fcm/fwx/src/fwx_main.c"
+  }
+]

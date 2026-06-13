@@ -722,9 +722,23 @@ void all_users_callback(void *arg, client_node_t *client)
     
     json_object_object_add(user_obj, "mac", json_object_new_string(client->mac));
     json_object_object_add(user_obj, "online", json_object_new_int(client->online));
+    json_object_object_add(user_obj, "online_duration", json_object_new_int64(
+        client->online && client->online_time > 0 ? get_timestamp() - client->online_time : 0));
     json_object_object_add(user_obj, "active", json_object_new_int(client->active));
     json_object_object_add(user_obj, "online_time", json_object_new_int(client->online_time));
     json_object_object_add(user_obj, "offline_time", json_object_new_int(client->offline_time));
+
+    unsigned long long today_online_time = 0;
+    unsigned long long today_active_time = 0;
+    daily_hourly_stat_t *today_time_stat = get_today_stat(client);
+    if (today_time_stat) {
+        for (hour = 0; hour < HOURS_PER_DAY; hour++) {
+            today_online_time += today_time_stat->hourly_online_time[hour];
+            today_active_time += today_time_stat->hourly_active_time[hour];
+        }
+    }
+    json_object_object_add(user_obj, "today_online_time", json_object_new_int64(today_online_time));
+    json_object_object_add(user_obj, "today_active_time", json_object_new_int64(today_active_time));
 
     if (flag > 0) {
         json_object_object_add(user_obj, "ip", json_object_new_string(client->ip));

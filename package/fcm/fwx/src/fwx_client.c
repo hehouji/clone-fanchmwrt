@@ -24,6 +24,10 @@
 #include <linux/timer.h>
 #include <linux/sort.h>
 #include <linux/spinlock.h>
+#include <linux/netdevice.h>
+#include <linux/netfilter_bridge.h>
+#include <linux/if_arp.h>
+#include <net/arp.h>
 
 #include "fwx_client.h"
 #include "fwx_client_fs.h"
@@ -39,6 +43,7 @@ struct list_head af_client_list_table[MAX_AF_CLIENT_HASH_SIZE];
 
 int g_max_app_report_count = 3;
 int g_min_http_match_count = 3;
+static int af_client_bridge_hook_registered = 0;
 
 
 int af_send_msg_to_user(char *pbuf, uint16_t len);
@@ -229,24 +234,24 @@ nf_client_add(unsigned char *mac)
 
 void check_client_expire(void)
 {
-	af_client_info_t *node;
+	af_client_info_t *node, *tmp;
 	int i;
+	unsigned long expire_jiffies = MAX_CLIENT_ACTIVE_TIME * HZ;
+
 	AF_CLIENT_LOCK_W();
 	for (i = 0; i < MAX_AF_CLIENT_HASH_SIZE; i++)
 	{
-		list_for_each_entry(node, &af_client_list_table[i], hlist)
+		list_for_each_entry_safe(node, tmp, &af_client_list_table[i], hlist)
 		{
 			AF_DEBUG("mac:" MAC_FMT " update:%lu interval:%lu\n", MAC_ARRAY(node->mac),
 					 node->update_jiffies, (jiffies - node->update_jiffies) / HZ);
-			if (jiffies > (node->update_jiffies + MAX_CLIENT_ACTIVE_TIME * HZ))
+			if (time_after(jiffies, node->update_jiffies + expire_jiffies))
 			{
 				AF_INFO("del client:" MAC_FMT "\n", MAC_ARRAY(node->mac));
 				stop_client_timer(node);
 				remove_client_proc_dir(node);
-				list_del(&(node->hlist));
+				list_del(&node->hlist);
 				kfree(node);
-				AF_CLIENT_UNLOCK_W();
-				return;
 			}
 		}
 	}
@@ -468,6 +473,94 @@ static inline int get_packet_dir(struct net_device *in)
 	}
 }
 
+static inline int af_client_valid_mac(const unsigned char *mac)
+{
+	return mac && !is_zero_ether_addr(mac) && !is_multicast_ether_addr(mac);
+}
+
+static int af_client_is_lan_dev(struct net_device *dev)
+{
+	struct net_device *master;
+	int match = 0;
+
+	if (!dev)
+		return 0;
+
+	if (strstr(dev->name, g_lan_ifname))
+		return 1;
+
+	rcu_read_lock();
+	master = netdev_master_upper_dev_get_rcu(dev);
+	if (master && strstr(master->name, g_lan_ifname))
+		match = 1;
+	rcu_read_unlock();
+
+	return match;
+}
+
+static void af_client_update_arp_ip(af_client_info_t *node, struct sk_buff *skb)
+{
+	struct arphdr *arp;
+	unsigned char *arp_ptr;
+	unsigned char *sender_mac;
+	__be32 sender_ip;
+
+	if (!node || !pskb_may_pull(skb, skb_network_offset(skb) + sizeof(struct arphdr)))
+		return;
+
+	arp = arp_hdr(skb);
+	if (!arp || arp->ar_hrd != htons(ARPHRD_ETHER) || arp->ar_pro != htons(ETH_P_IP) ||
+		arp->ar_hln != ETH_ALEN || arp->ar_pln != 4)
+		return;
+
+	if (!pskb_may_pull(skb, skb_network_offset(skb) + sizeof(struct arphdr) +
+				 arp->ar_hln + arp->ar_pln + arp->ar_hln + arp->ar_pln))
+		return;
+
+	arp = arp_hdr(skb);
+	arp_ptr = (unsigned char *)(arp + 1);
+	sender_mac = arp_ptr;
+	arp_ptr += arp->ar_hln;
+	memcpy(&sender_ip, arp_ptr, sizeof(sender_ip));
+
+	if (!af_client_valid_mac(sender_mac) || memcmp(sender_mac, node->mac, ETH_ALEN))
+		return;
+
+	if (sender_ip && node->ip != sender_ip) {
+		AF_DEBUG("update bridge arp node " MAC_FMT " ipv4 %pI4--->%pI4\n",
+			MAC_ARRAY(node->mac), &node->ip, &sender_ip);
+		node->ip = sender_ip;
+	}
+}
+
+static void af_client_bridge_learn(struct sk_buff *skb)
+{
+	struct ethhdr *ethhdr;
+	af_client_info_t *nfc;
+
+	if (!skb || !af_client_is_lan_dev(skb->dev))
+		return;
+
+	if (!pskb_may_pull(skb, sizeof(struct ethhdr)))
+		return;
+
+	ethhdr = eth_hdr(skb);
+	if (!ethhdr || !af_client_valid_mac(ethhdr->h_source))
+		return;
+
+	AF_CLIENT_LOCK_W();
+	nfc = find_af_client(ethhdr->h_source);
+	if (!nfc)
+		nfc = nf_client_add(ethhdr->h_source);
+
+	if (nfc) {
+		if (skb->protocol == htons(ETH_P_ARP))
+			af_client_update_arp_ip(nfc, skb);
+		nfc->update_jiffies = jiffies;
+	}
+	AF_CLIENT_UNLOCK_W();
+}
+
 
 
 void af_update_client_status(af_client_info_t *node)
@@ -673,6 +766,35 @@ static u_int32_t af_client_hook2(unsigned int hook,
 	return NF_ACCEPT;
 }
 
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 4, 0)
+static unsigned int af_client_bridge_hook(void *priv,
+									  struct sk_buff *skb,
+									  const struct nf_hook_state *state)
+{
+#else
+static unsigned int af_client_bridge_hook(unsigned int hook,
+									  struct sk_buff *skb,
+									  const struct net_device *in,
+									  const struct net_device *out,
+									  int (*okfn)(struct sk_buff *))
+{
+#endif
+	af_client_bridge_learn(skb);
+	return NF_ACCEPT;
+}
+
+static struct nf_hook_ops af_client_bridge_ops[] = {
+	{
+		.hook = af_client_bridge_hook,
+#if LINUX_VERSION_CODE < KERNEL_VERSION(4, 4, 0)
+		.owner = THIS_MODULE,
+#endif
+		.pf = NFPROTO_BRIDGE,
+		.hooknum = NF_BR_PRE_ROUTING,
+		.priority = NF_BR_PRI_FIRST,
+	},
+};
+
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 16, 0)
 static struct nf_hook_ops af_client_ops[] = {
 	{
@@ -771,6 +893,7 @@ static void client_timer_handler(unsigned long data)
 int af_client_init(void)
 {
 	int err;
+	int bridge_err;
 	nf_client_list_init();
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 3, 0)
 	err = nf_register_net_hooks(&init_net, af_client_ops, ARRAY_SIZE(af_client_ops));
@@ -779,6 +902,18 @@ int af_client_init(void)
 #endif
 	if (err) {
 		AF_ERROR("register client hooks failed!\n");
+		return err;
+	}
+
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 3, 0)
+	bridge_err = nf_register_net_hooks(&init_net, af_client_bridge_ops, ARRAY_SIZE(af_client_bridge_ops));
+#else
+	bridge_err = nf_register_hooks(af_client_bridge_ops, ARRAY_SIZE(af_client_bridge_ops));
+#endif
+	if (bridge_err) {
+		AF_ERROR("register client bridge hooks failed!\n");
+	} else {
+		af_client_bridge_hook_registered = 1;
 	}
 
 	return 0;
@@ -787,8 +922,16 @@ int af_client_init(void)
 void af_client_exit(void)
 {
 #if LINUX_VERSION_CODE >= KERNEL_VERSION(4, 3, 0)
+	if (af_client_bridge_hook_registered) {
+		nf_unregister_net_hooks(&init_net, af_client_bridge_ops, ARRAY_SIZE(af_client_bridge_ops));
+		af_client_bridge_hook_registered = 0;
+	}
 	nf_unregister_net_hooks(&init_net, af_client_ops, ARRAY_SIZE(af_client_ops));
 #else
+	if (af_client_bridge_hook_registered) {
+		nf_unregister_hooks(af_client_bridge_ops, ARRAY_SIZE(af_client_bridge_ops));
+		af_client_bridge_hook_registered = 0;
+	}
 	nf_unregister_hooks(af_client_ops, ARRAY_SIZE(af_client_ops));
 #endif
 	nf_client_list_clear();
